@@ -1,0 +1,39 @@
+diff --git a/poc/pro-controller.c b/poc/pro-controller.c
+index c2da0d1..f93ba4b 100644
+--- a/poc/pro-controller.c
++++ b/poc/pro-controller.c
+@@ -1638,6 +1638,8 @@ static gboolean connect_outbound(const bdaddr_t *local,
+ 
+     const gboolean immediate_auth=
+         reconnect_use_immediate_auth();
++    // Keep the combined Pro Controller reconnect wait below the desktop lease.
++    const gint64 pro_connect_deadline=g_get_monotonic_time()+3500000;
+ 
+     for(int i=0;i<2;i++) {
+         const int psm=i?19:17;
+@@ -1738,6 +1740,25 @@ static gboolean connect_outbound(const bdaddr_t *local,
+                 "Starting PSM 17 asynchronously so authentication can be requested immediately after ACL Connection Complete");
+         }
+ 
++        if(controller_type==CONTROLLER_PRO && !immediate_auth) {
++            const gint64 left=pro_connect_deadline-g_get_monotonic_time();
++            if(left<=0) {
++                log_event("reconnect_failed","Pro Controller reconnect deadline reached");
++                close(fd);
++                goto failed;
++            }
++
++            const struct timeval timeout={
++                .tv_sec=left/G_USEC_PER_SEC,
++                .tv_usec=left%G_USEC_PER_SEC
++            };
++            if(setsockopt(fd,SOL_SOCKET,SO_SNDTIMEO,&timeout,sizeof(timeout))<0) {
++                log_event("reconnect_socket_error",strerror(errno));
++                close(fd);
++                goto failed;
++            }
++        }
++
+         int connect_result=
+             connect(
+                 fd,

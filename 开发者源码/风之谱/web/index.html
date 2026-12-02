@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102338">
+<title>风之谱 · Ocarina Link</title><!--STYLES-->
+</head><body>
+<header class="top"><a href="#top" class="logo" aria-label="风之谱首页"><span class="sigil" aria-hidden="true">♬</span><span>风之谱<small>OCARINA LINK</small></span></a><nav><a href="#songbook">曲库</a><a href="#stage">演奏</a><a href="#handoff" data-controller-link>安装与连接</a></nav><div id="connection" role="status">试听模式</div></header>
+<main id="top">
+<section class="hero" aria-labelledby="heroTitle">
+<svg class="scene" viewBox="0 0 900 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><radialGradient id="sky"><stop stop-color="#839798" stop-opacity=".54"/><stop offset="1" stop-color="#122337" stop-opacity="0"/></radialGradient><linearGradient id="hills" x2=".2" y2="1"><stop stop-color="#547176"/><stop offset="1" stop-color="#14283a"/></linearGradient><linearGradient id="ceramic" x2=".5" y2="1"><stop stop-color="#7599c1"/><stop offset=".36" stop-color="#4c75a6"/><stop offset="1" stop-color="#192f58"/></linearGradient></defs>
+<rect width="900" height="350" fill="url(#sky)"/>
+<g fill="none" stroke="#d8c28b" opacity=".47"><circle cx="641" cy="155" r="133"/><circle cx="641" cy="155" r="115" stroke-dasharray="2 6"/><circle cx="641" cy="155" r="92"/><path d="M641 13V298M495 155H787M540 54L742 256M540 256L742 54" opacity=".45"/></g>
+<g fill="#fae1a3"><path d="M802 63v12m-6-6h12m-301 24v14m-7-7h14m241 131v10m-5-5h10m67-69v16m-8-8h16" stroke="#fae1a3"/><circle cx="499" cy="159" r="2"/><circle cx="709" cy="22" r="1.7"/><circle cx="749" cy="101" r="1.5"/><circle cx="565" cy="37" r="1.5"/></g>
+<path d="M0 299L104 253 169 260 220 218 267 252 331 223 380 252 451 182 507 223 616 203 668 246 704 223 752 261 824 208 900 254V350H0Z" fill="url(#hills)" opacity=".55"/>
+<path d="M0 316L123 307 248 320 350 278 438 288 512 266 588 291 665 267 741 290 810 273 900 318V350H0Z" fill="#1b3441"/>
+<path d="M0 338L170 330 295 345 397 319 509 318 584 330 686 302 782 328 900 313V350H0Z" fill="#112633"/>
+<g transform="translate(638 152) rotate(-17)" stroke-linejoin="round">
+<path d="M-121-15C-142-9-137 22-111 37C-71 61-25 66 20 54L45 87 79 77 65 43C96 32 118 10 119-15C119-42 88-55 49-57C-4-60-50-42-88-23Z" fill="url(#ceramic)" stroke="#c5ab75" stroke-width="2"/>
+<path d="M-115-9C-59-32-9-58 42-48C77-44 98-36 103-23" fill="none" stroke="#bad0ed" opacity=".7"/>
+<path d="M28 51L52 82 78 74M35 47L59 75 75 70" stroke="#e1c28a" opacity=".7" fill="none" stroke-width="3"/>
+<g fill="#14253f" stroke="#8aa3be" stroke-width="1.2"><ellipse cx="-61" cy="-11" rx="9" ry="6"/><ellipse cx="-31" cy="-23" rx="10" ry="7"/><ellipse cx="4" cy="-27" rx="11" ry="7"/><ellipse cx="43" cy="-25" rx="11" ry="7"/><ellipse cx="-53" cy="15" rx="8" ry="6"/><ellipse cx="-17" cy="7" rx="9" ry="7"/><ellipse cx="20" cy="3" rx="10" ry="7"/><ellipse cx="60" cy="2" rx="10" ry="7"/></g>
+</g>
+</svg>
+<div class="intro"><div class="eyebrow">✦　海拉鲁陶笛曲集</div>
+<h1 id="heroTitle">吹起<span>风之谱</span></h1>
+<p>牧场的歌声，森林的回音。选一首旋律，让陶笛响起来。</p>
+<div class="hero-links"><a class="button primary" href="#songbook">打开曲谱</a><a class="button" href="#handoff" data-controller-link>安装与连接</a></div>
+</div><div class="hero-stamp">SWITCH 2 <span>◆</span> OCARINA OF TIME</div></section>
+
+<section class="card stage" id="stage" aria-labelledby="stageTitle">
+<div class="stage-heading"><h2 id="stageTitle">演奏谱</h2><label class="score-follow"><input type="checkbox" id="followScore" checked> 跟随播放</label></div>
+<div class="musicframe">
+  <div class="musichead"><strong id="nowPlaying">伊波娜之歌</strong><span id="scoreClock">0:00 / 0:00</span></div>
+  <div class="score-view">
+    <div id="staff" class="staff" tabindex="0" role="region" aria-label="完整演奏谱，可横向滚动"><div id="scoreTrack" class="score-track"></div></div>
+    <div id="playhead" class="playhead" aria-hidden="true" hidden></div>
+  </div>
+  <progress id="progress" max="100" value="0" aria-label="播放进度"></progress>
+</div>
+<div class="actions transport"><button class="primary" id="previewGame" disabled>▶ 试听陶笛调</button><button id="preview" disabled>试听原 MIDI 调</button><button id="play" disabled>发到 Switch 2</button><button id="stop" aria-label="停止播放">■</button></div>
+<p id="message" role="status"></p>
+</section>
+
+<section id="keyboardController" class="guide card" hidden>
+<h2>键盘手柄</h2>
+<div class="actions"><button type="button" id="controllerToggle">开启手柄连接</button><button type="button" id="keyboardToggle" aria-pressed="false">启用键盘</button><button type="button" id="keyboardTest" disabled>试吹一个音</button><button type="button" id="recordToggle" aria-pressed="false" disabled>每 28 秒录像</button></div>
+<p id="keyboardStatus" class="hint" role="status"></p>
+<p id="recordStatus" class="hint" hidden></p>
+<p class="hint">在主机打开「手柄 → 更改握法／顺序」，同时按住 Q 和 E，再按小键盘 6 确认。切换窗口或进入编辑框时，键盘控制的按键会松开。</p>
+<table aria-label="键盘手柄键位"><tbody>
+<tr><th scope="row">摇杆</th><td>W A S D 左摇杆 · ↑ ← ↓ → 右摇杆</td></tr>
+<tr><th scope="row">动作键</th><td>小键盘 6 = A · 2 = B · 8 = X · 4 = Y</td></tr>
+<tr><th scope="row">肩键</th><td>Q = L · E = R · 主键区 1 = ZL · 3 = ZR</td></tr>
+<tr><th scope="row">十字键</th><td>T 上 · F 左 · G 下 · H 右</td></tr>
+<tr><th scope="row">截图与菜单</th><td>C 截图／长按录像 · P 游戏菜单（＋） · M（－） · Home 主机菜单</td></tr>
+<tr><th scope="row">摇杆按下</th><td>R 左摇杆 · V 右摇杆</td></tr>
+</tbody></table>
+</section>
+<details id="handoff" class="guide card">
+<summary><span class="eyebrow">连线指引</span>　烧录、切换手柄与麦克风模式</summary>
+<!--HANDOFF_STEPS_BEGIN--><div class="steps">
+<article><b>01　安装 ESP32-S3 固件</b><!--INSTALLER_PANEL_BEGIN--><p>要安装或更新固件，请用桌面版 Chrome 或 Edge 打开下载的风之谱控制台。从「安装与连接」开始。</p><!--INSTALLER_PANEL_END--><p>安装成功后，拔掉电脑线，把板子的 USB／OTG 口接到已唤醒的 Switch 2 底座。</p></article>
+<article><b>02　把 ESP32 设为 1P</b><p>用原手柄打开游戏并把林克停在能取出陶笛的地方。连热点 <code>OcarinaLink-XXXX</code>（密码 <code>ocarina-link</code>）。进主机 HOME → 手柄 → 更改握法／顺序，在主机提示 L＋R 时点「加入为 1P」。若想保留原手柄操作 HOME，等 ESP32 已占第 1 位后，才用原手柄 L＋R 加入第 2 位。点 A 确认。</p><p>如果还在主机菜单，用 HOME 返回；若停在底部菜单，可点 ↑ 移到上排。看到《时之笛》图标高亮时点 A 恢复游戏。</p><div class="actions"><button type="button" data-handoff="join">加入为 1P · L＋R</button><button type="button" data-handoff="confirm">确认 · A</button><button type="button" data-handoff="home">HOME</button><button type="button" data-handoff="up">↑</button></div></article>
+<article><b>03　先试音，再开始演奏</b><p>在正常游戏画面点「取出陶笛」，看到陶笛演奏画面后点「试吹一个音」。游戏需使用普通陶笛键位。</p><div class="actions"><button type="button" data-handoff="ocarina">取出陶笛 · ←</button><button type="button" data-handoff="test">试吹一个音</button></div></article>
+<article><b>04　交还原手柄</b><p>点「停止」，拔掉 ESP32 的底座 USB 线。用原手柄的 L＋R 重新加入；若主机未弹提示，从 HOME 的「更改握法／顺序」让原手柄先加入。</p><small>网页只能判断 USB 是否就绪；1P 位置和游戏画面请以主机为准。</small></article>
+</div><!--HANDOFF_STEPS_END-->
+<p id="handoffStatus" role="status"></p>
+<label id="armRow" class="arm" hidden><input id="arm" type="checkbox">我已确认 ESP32 是 1P，游戏在陶笛演奏画面</label>
+<div class="mic"><strong>没有 ESP32？</strong> 在游戏「系统 → 选项 → 陶笛麦克风输入」选「乐器」，用手机或电脑扬声器在主机麦克风附近试听，先试林克已经学过的曲子。此功能用于识别游戏歌曲，任意 MIDI 不一定有效。<a href="https://www.nintendo.com/en-gb/Support/Purchases-Subscriptions/Games/Using-Mic-Input-to-Play-the-Ocarina-The-Legend-of-Zelda-Ocarina-of-Time--3235370.html" target="_blank" rel="noopener noreferrer">任天堂操作说明 ↗</a></div>
+</details>
+<div class="layout">
+<section class="card book" id="songbook">
+<div class="eyebrow">Ⅰ　SONGBOOK</div><h2>冒险者曲谱</h2>
+<div class="tabs" aria-label="曲库类型"><button data-tab="game">时之笛</button><button data-tab="practice">练习曲</button><button data-tab="nintendo">任天堂</button><button data-tab="local">本地</button><button data-tab="online">搜 MIDI</button></div>
+<form id="searchForm" class="search"><label class="sr" for="search">搜曲名或作曲家</label><input id="search" type="search" maxlength="100" placeholder="搜曲名或作曲家"><button id="searchOnline" type="submit" hidden>搜索</button></form>
+<p id="onlineHint" class="hint" hidden></p>
+<label id="onlineProviderRow" hidden>搜索来源<select id="onlineProvider"><option value="all">全部来源</option><option value="POP909">POP909 · 华语流行</option><option value="BitMidi">BitMidi · 综合曲库</option><option value="Wikimedia">Wikimedia · 古典与公版</option></select></label>
+<p id="onlineStatus" class="hint" role="status" hidden></p>
+<p id="gameHint" class="hint">点曲名在线载入 MIDI。曲目旁的「触发谱」可离线使用。<a href="https://www.nintendo.com/jp/games/switch2/aa9ja/melody/index.html" target="_blank" rel="noopener noreferrer">官方曲谱 ↗</a></p>
+<p id="nintendoHint" class="hint" hidden>联网上选曲，载入后可以收藏到当前浏览器。</p>
+<div class="settings" id="catalogFilters" hidden>
+  <label for="series">系列<select id="series"></select></label>
+  <label for="gameFilter">游戏<select id="gameFilter"></select></label>
+</div>
+<p id="catalogCount" class="hint" hidden></p>
+<div id="library" class="library"></div>
+<div id="remote" class="library" aria-live="polite" hidden></div>
+<div class="section">
+  <div class="field-row"><label for="title">当前曲谱</label><span id="sourceLabel">自由乐谱</span></div>
+  <input id="title" maxlength="100" placeholder="我的演奏">
+  <label class="sr" for="score">编辑曲谱</label><textarea id="score" spellcheck="false" rows="4" placeholder="D4 D4 A4:2 | R:1/2 G4"></textarea>
+  <p class="hint">音名加八度，冒号后是拍数；R 是休止。</p>
+  <div class="actions"><label class="file">导入 MIDI／文本<input type="file" id="file" accept=".mid,.midi,.txt"></label><button id="save" type="button">收藏</button><button id="export" type="button">导出</button></div>
+  <div id="midiOptions" hidden><label for="track">选择旋律音轨</label><select id="track"></select></div>
+</div>
+</section>
+<section class="card"><h2>演奏设置</h2>
+<div class="settings">
+<label>速度（BPM）<input type="number" id="bpm" value="100" min="30" max="300"></label>
+<label>移调<select id="shift"><option value="auto">自动</option><option value="0">原调</option></select></label>
+<label>超出音域<select id="policy"><option value="strict">提示并停止</option><option value="fold">八度折叠</option></select></label>
+<label>松键（ms）<input type="number" id="gap" value="42" min="32" max="160"></label>
+</div>
+<div id="freePlayRow" hidden><label class="arm"><input id="freePlay" type="checkbox">自由吹奏时持续按住 ZR（实验）</label><p id="freePlayHint" class="hint">先在陶笛画面测试。演奏结束或停止后，板子会松开 ZR。</p></div>
+<div class="actions minor"><button id="compile">更新按键谱</button><a id="openDevice" href="http://192.168.4.1/">打开 ESP32 控制台 ↗</a><a id="bridgeDevice" href="?device#handoff" hidden>在本页连接 ESP32 ↗</a><a id="readyLink" href="#handoff" hidden>先确认 1P 与游戏画面 ↗</a></div>
+<details class="keydetails"><summary>逐音跟奏与完整按键谱</summary>
+<p class="hint">用原手柄跟着指法吹。已学会的曲子会触发游戏接管，可在陶笛画面试着按住 ZR 再吹。不同游戏场景可能表现不同。</p>
+<div class="actions"><button id="stepBack" type="button" disabled>上一项</button><output id="stepCurrent" aria-live="polite">请先更新按键谱</output><button id="stepNext" type="button" disabled>下一项</button></div>
+<div id="result" class="result"></div></details>
+</section>
+</div>
+<details class="card chart"><summary>陶笛指法表 · 全部 19 个音</summary><div id="chart"></div></details>
+<footer>✦　风之谱 · 开源同人项目　✦</footer></main>
+<!--MUSIC--><!--MIDI--><!--LIBRARY--><!--PRACTICE_SONGS--><!--CATALOG--><!--EXPANSION--><!--SEQUENCE--><!--SYNTH--><!--POP909--><!--ONLINE--><!--PACKED_CATALOG--><!--CLASSIC_WIRELESS--><!--WSL_KEYBOARD--><!--APP-->
+<!--INSTALLER_MODULE-->
+</body></html>

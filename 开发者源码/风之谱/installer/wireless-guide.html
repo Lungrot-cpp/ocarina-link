@@ -1,0 +1,33 @@
+<div class="steps">
+  <article><b>安装普通 ESP32 无线固件</b>
+    <!--INSTALLER_PANEL_BEGIN--><!--INSTALLER_PANEL_END-->
+  </article>
+  <article><b>连接并配对</b>
+    <p>保持 ESP32 的 USB 线连着电脑，点击「连接 ESP32 串口」。然后用原手柄打开 Switch 2 的「手柄 → 更改握法／顺序」，点 L＋R。看到新加入的 Pro 手柄后，点 A 确认。</p>
+    <div class="actions"><button type="button" class="primary" id="connectWireless">连接 ESP32 串口</button><button type="button" data-handoff="join">加入 · L＋R</button></div>
+    <p id="wirelessHint" role="status">烧录结束后，点击「连接 ESP32 串口」并选择开发板的串口。</p>
+    <p>「串口就绪」表示网页能跟板子通信。蓝牙是否配对成功，请看 Switch 2 屏幕。</p>
+  </article>
+  <article><b>网页手柄</b>
+    <p>用 HOME 回到主机菜单，方向键选游戏，A 打开，B 返回。</p>
+    <div class="actions" role="group" aria-label="方向键">
+      <button type="button" data-handoff="left" aria-label="向左">←</button>
+      <button type="button" data-handoff="up" aria-label="向上">↑</button>
+      <button type="button" data-handoff="down" aria-label="向下">↓</button>
+      <button type="button" data-handoff="right" aria-label="向右">→</button>
+    </div>
+    <div class="actions" role="group" aria-label="主机菜单按键">
+      <button type="button" data-handoff="confirm">确认 · A</button>
+      <button type="button" data-handoff="back">返回 · B</button>
+      <button type="button" data-handoff="home">HOME</button>
+    </div>
+  </article>
+  <article><b>试吹并演奏</b>
+    <p>让无线手柄成为 1P，回到游戏并使用普通陶笛键位。取出陶笛后先试一个音。确认后就可以选曲演奏，演奏期间保持网页在前台。</p>
+    <div class="actions"><button type="button" data-handoff="ocarina">取出陶笛 · ←</button><button type="button" data-handoff="test">试吹一个音</button></div>
+  </article>
+  <article><b>切回原手柄</b>
+    <p>停止播放，拔下 ESP32 的电脑 USB 线，然后用原手柄重新加入为 1P。</p>
+    <p>无线固件来自 <a href="https://github.com/Carlos-Gabryel/SwitchKBM/tree/bb82f445809103e65a282c1190cb535a0368448d" target="_blank" rel="noopener noreferrer">SwitchKBM · GPL-3.0</a>。</p>
+  </article>
+</div>

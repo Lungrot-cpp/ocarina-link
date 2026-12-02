@@ -1,0 +1,34 @@
+风之谱普通 ESP32 无线社区版
+
+网页源码在「风之谱」目录。
+无线固件源码在「SwitchKBM」目录，已包含本项目对广播身份和诊断输出的修改。
+
+固件上游
+https://github.com/Carlos-Gabryel/SwitchKBM
+固定基线 bb82f445809103e65a282c1190cb535a0368448d
+ESP-IDF v5.4.4
+目标芯片 esp32
+
+构建无线固件
+按 Espressif 官方方式安装 ESP-IDF v5.4.4 和 esp32 工具链。
+在 SwitchKBM/switch-side 目录运行
+idf.py set-target esp32
+idf.py build
+
+构建带曲库的网页
+在「风之谱」目录运行
+node scripts/embed.mjs catalog.json
+node scripts/setup-pack.mjs ../SwitchKBM/switch-side/build wireless.html classic
+
+Node.js 仅用于开发和重建。最终 HTML 给用户直接打开即可使用。
+catalog.json 是本次网页使用的预选旋律缓存，曲目保留来源链接。
+POP909 曲名索引在 web/pop909.js，在线搜索实现为 web/online.js。
+
+复现环境说明
+本次普通 ESP32 无线固件使用 ESP-IDF v5.4.4、Xtensa GCC 14.2.0、CMake 3.30.2、Ninja 1.12.1。
+对应二进制由包内的已修改源码构建。
+构建后的文件地址分别为 0x1000 bootloader.bin、0x8000 partition-table.bin、0x10000 switch_side.bin。
+
+许可
+风之谱网页原创部分为 MIT。
+SwitchKBM 自身代码为 GPL-3.0，BTstack 附加个人非商业限制。保留各目录和「许可与鸣谢」中的完整声明。

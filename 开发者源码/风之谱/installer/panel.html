@@ -1,0 +1,16 @@
+<p>用数据线把 ESP32-S3 的 <strong>UART／COM</strong> 口接到电脑。请选择至少 4 MB 闪存的板子。烧录会覆盖原有固件，可离线完成。</p>
+<div class="actions">
+  <button id="install" type="button" class="primary" disabled>选择串口并烧录</button>
+  <button id="manual" type="button" hidden>板子已进入 BOOT · 重试</button>
+</div>
+<progress id="flashProgress" max="100" value="0" aria-label="固件写入进度"></progress>
+<p id="flashStatus" role="status">正在检查浏览器…</p>
+<details id="help">
+  <summary>找不到串口或连接失败？</summary>
+  <p>检查数据线和 UART 口，拔插后选新增的 USB 串口。关闭占用串口的工具。如果系统未安装驱动，请查看开发板说明。</p>
+  <p>手动进入烧录模式时，按住 BOOT，点一下 RESET／EN，再松开 BOOT。然后点「板子已进入 BOOT · 重试」。</p>
+</details>
+<details>
+  <summary>安装日志</summary>
+  <pre id="log" class="flash-log"></pre>
+</details>

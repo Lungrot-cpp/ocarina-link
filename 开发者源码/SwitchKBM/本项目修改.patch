@@ -1,0 +1,46 @@
+diff --git a/switch-side/main/btstack_hid.c b/switch-side/main/btstack_hid.c
+index 22fcc1d..e64b6ae 100644
+--- a/switch-side/main/btstack_hid.c
++++ b/switch-side/main/btstack_hid.c
+@@ -234,6 +234,16 @@ static void packet_handler(uint8_t packet_type, uint16_t channel,
+     (void)size;
+     if (packet_type != HCI_EVENT_PACKET) return;
+     switch (hci_event_packet_get_type(packet)) {
++    case HCI_EVENT_COMMAND_COMPLETE: {
++        const uint16_t command = hci_event_command_complete_get_command_opcode(packet);
++        if (command == HCI_OPCODE_HCI_WRITE_CLASS_OF_DEVICE ||
++            command == HCI_OPCODE_HCI_WRITE_EXTENDED_INQUIRY_RESPONSE ||
++            command == HCI_OPCODE_HCI_WRITE_SCAN_ENABLE) {
++            const uint8_t *parameters = hci_event_command_complete_get_return_parameters(packet);
++            ESP_LOGI(TAG, "PAIR scan configuration: opcode=0x%04x status=0x%02x", command, parameters[0]);
++        }
++        return;
++    }
+     case HCI_EVENT_CONNECTION_COMPLETE:
+         ESP_LOGI(TAG, "Conexion ACL recibida, estado=%u",
+                  hci_event_connection_complete_get_status(packet));
+@@ -323,9 +333,14 @@ int btstack_main(int argc, const char *argv[])
+              g_esp32_mac[0], g_esp32_mac[1], g_esp32_mac[2],
+              g_esp32_mac[3], g_esp32_mac[4], g_esp32_mac[5]);
+ 
+-    gap_discoverable_control(1);
++    static const uint8_t pro_inquiry_response[240] = {
++        15, 0x09, 'P','r','o',' ','C','o','n','t','r','o','l','l','e','r',
++        9, 0x10, 0x02, 0x00, 0x7e, 0x05, 0x09, 0x20, 0x00, 0x01
++    };
+     gap_set_class_of_device(0x002508);
+     gap_set_local_name("Pro Controller");
++    gap_set_extended_inquiry_response(pro_inquiry_response);
++    gap_inquiry_set_scan_activity(0x0800, 0x0100);
+     gap_ssp_set_io_capability(SSP_IO_CAPABILITY_NO_INPUT_NO_OUTPUT);
+     gap_set_default_link_policy_settings(
+         LM_LINK_POLICY_ENABLE_ROLE_SWITCH | LM_LINK_POLICY_ENABLE_SNIFF_MODE);
+@@ -358,6 +373,8 @@ int btstack_main(int argc, const char *argv[])
+     hid_device_register_packet_handler(packet_handler);
+     hid_device_register_report_data_callback(report_data_callback);
+     hid_device_register_set_report_callback(set_report_callback);
++    gap_connectable_control(1);
++    gap_discoverable_control(1);
+     hci_power_control(HCI_POWER_ON);
+     return 0;
+ }
