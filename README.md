@@ -1,3 +1,7 @@
+# 特别感谢《风之谱》的原创作者！
+
+[访问原创作者的哔哩哔哩主页](https://space.bilibili.com/8769987?spm_id_from=333.788.upinfo.detail.click)
+
 # 风之谱 · Ocarina Link
 
 让 Switch 2 上的《塞尔达传说 时之笛》根据曲谱自动按键演奏。网页可以试听陶笛音色、载入曲库歌曲，也可以导入 MIDI 或文本乐谱。
